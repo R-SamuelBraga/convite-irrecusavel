@@ -1,0 +1,52 @@
+<script>
+  function aceitar() {
+    const data = document.getElementById("data").value;
+    const lugar = document.getElementById("lugar").value;
+    const resultado = document.getElementById("resultado");
+
+    if (!data || !lugar) {
+      resultado.innerText = "Ei… escolhe tudo antes de aceitar 😅";
+      return;
+    }
+
+    resultado.innerHTML = `
+      😍 <strong>Convite aceito!</strong><br><br>
+      📅 ${data}<br>
+      📍 ${lugar}<br><br>
+      <button onclick="salvarAgenda('${data}', '${lugar}')">
+        📆 Salvar no Google Agenda
+      </button>
+    `;
+  }
+
+  function salvarAgenda(dataTexto, lugarTexto) {
+    // Ajuste simples de datas (exemplo)
+    // Aqui usamos uma data fixa só como demo
+    const inicio = "20251231T190000";
+    const fim    = "20251231T220000";
+
+    const titulo = encodeURIComponent("Encontro irresistível 😏");
+    const descricao = encodeURIComponent(
+      "Encontro oficialmente marcado.\n" +
+      "Promessa: risadas, conversa boa e clima perigoso 😉"
+    );
+    const local = encodeURIComponent(lugarTexto);
+
+    const url = `
+      https://calendar.google.com/calendar/render?action=TEMPLATE
+      &text=${titulo}
+      &dates=${inicio}/${fim}
+      &details=${descricao}
+      &location=${local}
+    `.replace(/\s/g, "");
+
+    window.open(url, "_blank");
+  }
+
+  function fugir() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+</script>

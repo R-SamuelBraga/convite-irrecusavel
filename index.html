@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Convite Irrecusável</title>
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #f472b6, #fb7185);
+      text-align: center;
+      padding: 40px;
+      color: #fff;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.25);
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    select, button {
+      margin-top: 12px;
+      padding: 10px;
+      width: 85%;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .yes {
+      background: #22c55e;
+      color: #062e14;
+    }
+
+    .no {
+      background: #ef4444;
+      color: white;
+      position: relative;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Tenho uma proposta indecente 😏</h1>
+
+    <p>
+      Topa sair comigo e fingir que somos adultos responsáveis?<br>
+      Prometo risadas, papo bom e zero arrependimentos.
+    </p>
+
+    <select id="data">
+      <option value="">📅 Escolha a data</option>
+      <option value="20260102T200000" >Sexta à noite 🌙</option>
+      <option value="20260103T160000" >Sábado à tarde ☀️</option>
+      <option value="20260103T190000" >Sábado à noite 🔥</option>
+      <option value="20260104T150000" >Dominguinho 🛋️</option>
+    </select>
+
+    <select id="lugar">
+      <option value="">📍 Escolha o plano</option>
+      <option>Café + conversa perigosa ☕</option>
+      <option>Bar + risadas 🍻</option>
+      <option>Picnic + vinho + comentários proibidos </option>
+      <option>Surpresa (confia… ou não 😈)</option>
+    </select>
+    <br>
+
+    <button class="yes" onclick="aceitar()">ACEITO 😍</button>
+    <br><br>
+    <button class="no" id="noBtn" onmouseover="fugir()"> Não 😶</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    var fim = "";
+    // function aceitar() {
+    //   const data = document.getElementById("data").value;
+    //   const lugar = document.getElementById("lugar").value;
+    //   const resultado = document.getElementById("resultado");
+
+    //   if (!data || !lugar) {
+    //     resultado.innerText = "Ei… escolhe tudo antes de aceitar 😅";
+    //     return;
+    //   }
+
+    //   resultado.innerHTML = `
+    //     😍 <strong>Então tá marcado!</strong><br><br>
+    //     📅 ${data}<br>
+    //     📍 ${lugar}<br><br>
+    //     Prometo chegar no horário…<br>
+    //     (ou pelo menos bonito 😉)
+    //   `;
+    // }
+
+    function fugir() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+  function aceitar() {
+    const data = document.getElementById("data").value;
+    let dataText = "";
+    const lugar = document.getElementById("lugar").value;
+    const resultado = document.getElementById("resultado");
+
+    if (data === "20260102T200000"){
+        dataText = "Sexta à noite 🌙";
+        fim  = "20260102T220000";
+    }
+    if (data === "20260103T160000"){
+        dataText = "Sábado à tarde ☀️";
+        fim = "20260103T200000";
+    }
+    if (data === "20260103T190000"){
+        dataText = "Sábado à noite 🔥";
+        fim = "20260103T220000";
+    }
+    if (data === "20260104T150000"){
+        dataText =  "Dominguinho 🛋️";
+        fim = "20260104T200000";
+    }
+
+    if (!data || !lugar) {
+      resultado.innerText = "Ei… escolhe tudo antes de aceitar 😅";
+      return;
+    }
+
+    resultado.innerHTML = `
+      😍 <strong>Convite aceito!</strong><br><br>
+      📅 ${dataText}<br>
+      📍 ${lugar}<br><br>
+      <button onclick="salvarAgenda('${data}', '${lugar}')">
+        📆 Salvar no Google Agenda
+      </button>
+    `;
+  }
+
+  function salvarAgenda(dataTexto, lugarTexto) {
+
+    const inicio = document.getElementById("data").value;
+
+    const titulo = encodeURIComponent("Primeiro Encontro irresistível do ano😏");
+    const descricao = encodeURIComponent(
+      "Encontro oficialmente marcado.\n" +
+      "Promessa: risadas, conversa boa e clima perigoso 😉"
+    );
+    const local = encodeURIComponent(lugarTexto);
+
+    const url = `
+      https://calendar.google.com/calendar/render?action=TEMPLATE
+      &text=${titulo}
+      &dates=${inicio}/${fim}
+      &details=${descricao}
+      &location=${local}
+    `.replace(/\s/g, "");
+
+    window.open(url, "_blank");
+  }
+
+  function fugir() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * 400 - 100;
+    const y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+  </script>
+</body>
+</html>
