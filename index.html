@@ -80,8 +80,7 @@
       <option value="">📍 Escolha o plano</option>
       <option>Café + conversa perigosa ☕</option>
       <option>Bar + risadas 🍻</option>
-      <option>Picnic + vinho + comentários proibidos </option>
-      <option>Surpresa (confia… ou não 😈)</option>
+      <option>Picnic + vinho + por do ☀️</option>
     </select>
     <br>
 
@@ -93,7 +92,6 @@
   </div>
 
   <script>
-    var fim = "";
     // function aceitar() {
     //   const data = document.getElementById("data").value;
     //   const lugar = document.getElementById("lugar").value;
@@ -112,7 +110,7 @@
     //     (ou pelo menos bonito 😉)
     //   `;
     // }
-
+    var fim = "";
     function fugir() {
       const btn = document.getElementById("noBtn");
       const x = Math.random() * 200 - 100;
@@ -156,6 +154,21 @@
         📆 Salvar no Google Agenda
       </button>
     `;
+
+    fetch("https://formspree.io/f/xpqzbzoj", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        mensagem: "Ela aceitou o convite 😍",
+        data_escolhida: data,
+        lugar_escolhido: lugar
+      })
+    })
+    .catch(() => {
+      resultado.innerText = "Deu ruim no envio 😢 Mas o sim é o que importa!";
+    });
   }
 
   function salvarAgenda(dataTexto, lugarTexto) {
@@ -164,8 +177,9 @@
 
     const titulo = encodeURIComponent("Primeiro Encontro irresistível do ano😏");
     const descricao = encodeURIComponent(
-      "Encontro oficialmente marcado.\n" +
-      "Promessa: risadas, conversa boa e clima perigoso 😉"
+        "Evento confirmado oficialmente.\n" +
+        "Dress code: sorriso.\n" +
+        "Risco: querer repetir 😉"
     );
     const local = encodeURIComponent(lugarTexto);
 
